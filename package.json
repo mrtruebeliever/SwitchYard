@@ -1,0 +1,120 @@
+{
+  "name": "switch-yard",
+  "author": "mrtruebeliever",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Switch Yard",
+    "uuid": "cf853ba4-24f9-4139-a1e4-212e733b946d",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "manifestVersion": 2,
+    "targetPlatforms": [
+      "emery",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "bitmap",
+          "name": "ENGINE",
+          "file": "images/engine.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "EXPRESS",
+          "file": "images/express.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "WAGON",
+          "file": "images/wagon.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ANIMALS",
+          "file": "images/animals.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "STATION",
+          "file": "images/station.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "COW",
+          "file": "images/cow.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "LOGO",
+          "file": "images/logo.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "OWL",
+          "file": "images/owl.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "HILL",
+          "file": "images/hill.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "WORLD0",
+          "file": "images/world0.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "THINGS0",
+          "file": "images/things0.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "WORLD1",
+          "file": "images/world1.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "THINGS1",
+          "file": "images/things1.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "WORLD2",
+          "file": "images/world2.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "THINGS2",
+          "file": "images/things2.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "WORLD3",
+          "file": "images/world3.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "THINGS3",
+          "file": "images/things3.png"
+        }
+      ]
+    }
+  }
+}
