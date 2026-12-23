@@ -1,5 +1,6 @@
 #include "snd.h"
 #include "view.h"
+#include "glance.h"
 
 // Scenes: title, options, world map, a card with something new, the game, pause, the end of a level.
 
@@ -696,6 +697,17 @@ static void init(void) {
   s_timer = app_timer_register(TICK_MS, tick, NULL);
   sfx(S_TITLE);
 }
+// The line under the name in the app menu.
+static void glance_update(void) {
+  char b[40] = "";
+  int stars = 0, left = 0;
+  for (int i = 0; i < N_LEVELS; i++) { stars += s_save.stars[i]; left += !s_save.stars[i]; }
+  int high = s_save.easy ? s_save.high_easy : s_save.high;
+  if (high && (!left || !stars)) snprintf(b, sizeof(b), "Endless: %d", high);
+  else if (stars) snprintf(b, sizeof(b), "%d/%d stars", stars, N_LEVELS * 3);
+  glance_set(b);
+}
+
 static void deinit(void) {
   if (s_timer) app_timer_cancel(s_timer);
   snd_stop();
@@ -706,6 +718,7 @@ static void deinit(void) {
     if (R.score > *best) *best = R.score;
   }
   save_store();
+  glance_update();
   view_free();
   bmp_free(&s_logo);
   layer_destroy(s_layer);
