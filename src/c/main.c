@@ -1,6 +1,7 @@
 #include "snd.h"
 #include "view.h"
 #include "glance.h"
+#include "player.h"
 
 // Scenes: title, options, world map, a card with something new, the game, pause, the end of a level.
 
@@ -442,6 +443,13 @@ static void layer_update(Layer *layer, GContext *ctx) {
 #endif
 }
 
+// Drawing takes long: the sound must not run dry meanwhile.
+static void layer_paint(Layer *layer, GContext *ctx) {
+  player_poll();
+  layer_update(layer, ctx);
+  player_poll();
+}
+
 // ---------------------------------------------------------------------------
 // The clock
 // ---------------------------------------------------------------------------
@@ -681,7 +689,7 @@ static void init(void) {
   window_set_click_config_provider(s_window, click_config);
   Layer *root = window_get_root_layer(s_window);
   s_layer = layer_create(layer_get_bounds(root));
-  layer_set_update_proc(s_layer, layer_update);
+  layer_set_update_proc(s_layer, layer_paint);
   layer_add_child(root, s_layer);
 #if defined(GAME_TEST) && !defined(GAME_LEVEL)
 #define GAME_LEVEL 1
@@ -709,8 +717,8 @@ static void glance_update(void) {
 }
 
 static void deinit(void) {
+  player_end();
   if (s_timer) app_timer_cancel(s_timer);
-  snd_stop();
   touch_service_unsubscribe();
   app_focus_service_unsubscribe();
   if (R.def && R.endless && s_scene == SC_PLAY) {
