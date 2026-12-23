@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- Levels with a loop can no longer fill up until every train waits for another.
+- The title menu stays where you left it when a new demo starts.
+- A notification while a level opens pauses the game.
+
 ## 1.1.1
 
 - The sounds no longer click: the game now makes them itself instead of leaving the notes to the watch.

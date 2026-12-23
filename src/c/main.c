@@ -70,10 +70,12 @@ static int road_at(int level) {   // how far along the road of its world the sto
   return d * ONE;
 }
 
+static bool s_away;                                // a notification is over the game
 static void enter(int scene, int level) {
+  bool demo = s_scene == SC_TITLE;
   s_scene = scene;
   s_sub = 0;
-  s_pick = 0;
+  if (scene != SC_TITLE || !demo) s_pick = 0;    // the next demo leaves the menu alone
   s_paused = s_options = false;
   s_owed = 0;
   s_record = false;
@@ -97,7 +99,7 @@ static void enter(int scene, int level) {
     rail_load(level, s_save.easy, rand());
     view_reset();
     view_level(level, true);
-    if (LEVEL[level].news && scene == SC_CARD) owl_load(); else s_scene = SC_PLAY;
+    if (LEVEL[level].news && scene == SC_CARD) owl_load(); else { s_scene = SC_PLAY; s_paused = s_away; }
   }
 }
 
@@ -675,6 +677,7 @@ static void touch_handler(const TouchEvent *e, void *ctx) {
 }
 
 static void focus_handler(bool in_focus) {
+  s_away = !in_focus;
   if (in_focus) { s_clock = 0; return; }
   if (s_scene == SC_PLAY && !s_paused) { s_paused = true; s_pick = 0; }
   snd_stop();

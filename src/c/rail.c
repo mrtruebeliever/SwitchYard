@@ -127,6 +127,12 @@ static void endless_train(void) {
 
 static int32_t pace(int px_per_s) { return px_per_s * ONE * STEP_MS / 1000; }
 
+static uint32_t after(int e) {                   // the tracks that follow this one, as bits
+  uint32_t m = 0;
+  for (int k = 0; k < 2; k++) if (R.out[TO(e)][k] >= 0) m |= 1u << R.out[TO(e)][k];
+  return m;
+}
+
 void rail_load(int level, bool easy, uint32_t seed) {
   memset(&R, 0, sizeof(R));
   const LevelDef *d = R.def = &LEVEL[level];
@@ -154,6 +160,11 @@ void rail_load(int level, bool easy, uint32_t seed) {
         if (best != NOWAY && best + R.len[e] < R.dist[e][a]) { R.dist[e][a] = best + R.len[e]; again = 1; }
       }
     }
+  }
+  for (int e = 0; e < d->edges; e++) {           // which tracks lead back to themselves?
+    uint32_t seen = after(e);
+    for (int pass = 0; pass < d->edges; pass++) for (int i = 0; i < d->edges; i++) if (seen >> i & 1) seen |= after(i);
+    if (seen >> e & 1) R.loop += R.len[e];
   }
   if (R.endless) {
     while (R.queued < 4) endless_train();
@@ -335,6 +346,11 @@ static void other_tunnel_first(void) {
 
 static void spawn(void) {
   if (!R.queued || R.since < R.queue[0].wait) return;
+  if (R.loop) {                                  // a full loop would stand still for ever: wait until there is room
+    int len = ENGINE_LEN + (R.queue[0].type & T_LONG ? 3 : 1) * WAGON_LEN + FOLLOW, on = 0;
+    for (int k = 0; k < MAX_TRAINS; k++) if (R.tr[k].state == TR_RUN) { len += rail_train_len(&R.tr[k]) + FOLLOW; on++; }
+    if (on && len > R.loop - 30) return;
+  }
   int edge = -1, slot = -1, n = 0;
   for (int i = 0; i < R.def->nodes; i++) if (KIND(i) == NODE_TUNNEL && n++ == R.queue[0].tunnel) edge = R.out[i][0];
   for (int k = 0; k < MAX_TRAINS; k++) {

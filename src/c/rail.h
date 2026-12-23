@@ -68,6 +68,7 @@ typedef struct {
   Pt pt[MAX_POINTS]; int16_t first[MAX_EDGES + 1]; int16_t len[MAX_EDGES];   // len in pixels
   int8_t out[MAX_NODES][2];     // edges that leave a node, -1 = none
   uint8_t sw[MAX_NODES];        // which one is chosen; for a signal 1 = red
+  int16_t loop;                 // pixels of track that trains can go round on, 0 = no loop
   int8_t owner[MAX_NODES];      // merges: the train that has the right of way
   struct { uint8_t ea, eb; int16_t sa, sb; } cross[4]; uint8_t crosses;
   uint16_t dist[MAX_EDGES][N_ANIMALS];  // from the start of this edge to that station, NOWAY = cannot
